@@ -1,0 +1,40 @@
+<div class="card">
+  <h2>Census Records</h2>
+
+  <div class="nav">
+    <a routerLink="/add" class="btn btn-primary">Add Census Record</a>
+  </div>
+
+  <p *ngIf="loading">Loading records...</p>
+  <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+  <table *ngIf="!loading && records.length > 0">
+    <thead>
+      <tr>
+        <th>Year of the Census</th>
+        <th>Census Taker's Name</th>
+        <th>Number of People in Household</th>
+        <th>Household State</th>
+        <th>Household City</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let record of records">
+        <td>{{ record.year }}</td>
+        <td>{{ record.censusTakerName }}</td>
+        <td>{{ record.numPeopleInHousehold }}</td>
+        <td>{{ record.householdAddress.state }}</td>
+        <td>{{ record.householdAddress.city }}</td>
+        <td>
+          <a [routerLink]="['/edit', record._id]" class="btn btn-secondary">Edit</a>
+          <button type="button" class="btn btn-danger" (click)="deleteRecord(record._id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="!loading && records.length === 0 && !errorMessage">
+    No census records found. Click "Add Census Record" to create one.
+  </p>
+</div>

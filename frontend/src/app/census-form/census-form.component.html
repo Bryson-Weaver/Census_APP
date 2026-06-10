@@ -1,0 +1,60 @@
+<div class="card">
+  <h2>{{ isEditMode ? 'Update Census Record' : 'Add Census Record' }}</h2>
+
+  <form (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="numPeople">Number of People in Household</label>
+      <input id="numPeople" type="number" min="1" name="numPeople"
+             [(ngModel)]="record.numPeopleInHousehold" required>
+    </div>
+
+    <fieldset>
+      <legend>Household Address</legend>
+
+      <div class="form-group">
+        <label for="street">Street</label>
+        <input id="street" type="text" name="street"
+               [(ngModel)]="record.householdAddress.street" required>
+      </div>
+
+      <div class="form-group">
+        <label for="city">City</label>
+        <input id="city" type="text" name="city"
+               [(ngModel)]="record.householdAddress.city" required>
+      </div>
+
+      <div class="form-group">
+        <label for="state">State</label>
+        <input id="state" type="text" name="state"
+               [(ngModel)]="record.householdAddress.state" required>
+      </div>
+
+      <div class="form-group">
+        <label for="zipCode">Zip Code</label>
+        <input id="zipCode" type="text" name="zipCode"
+               [(ngModel)]="record.householdAddress.zipCode" required>
+      </div>
+    </fieldset>
+
+    <div class="form-group">
+      <label for="year">Year (of the Census)</label>
+      <input id="year" type="number" min="1" name="year"
+             [(ngModel)]="record.year" required>
+    </div>
+
+    <div class="form-group">
+      <label for="censusTakerName">Census Taker's Name</label>
+      <input id="censusTakerName" type="text" name="censusTakerName"
+             [(ngModel)]="record.censusTakerName" required>
+    </div>
+
+    <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+    <div class="actions">
+      <button type="submit" class="btn btn-primary" [disabled]="saving">
+        {{ saving ? 'Saving...' : (isEditMode ? 'Update Record' : 'Add Record') }}
+      </button>
+      <a routerLink="/" class="btn btn-secondary">Cancel</a>
+    </div>
+  </form>
+</div>
